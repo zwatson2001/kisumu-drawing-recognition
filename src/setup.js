@@ -3,22 +3,19 @@ async function setupGame() {
         default_iti: 1000,
         show_progress_bar: true
     });
-
-  const completionCodeManual = "C9BUNEV2";
   
   // run with stimulus set defined in URL
   const stimulusSet = jsPsych.data.getURLVariable('stimulus_set');
 
-  // capture info from Prolific
-  const prolificID = jsPsych.data.getURLVariable('PROLIFIC_PID');
-  const studyID = jsPsych.data.getURLVariable('STUDY_ID');
-  const sessionID = jsPsych.data.getURLVariable('SESSION_ID');
-  const completionCode = jsPsych.data.getURLVariable('CC') || completionCodeManual;
+  // capture info from Besample
+  const assignmentID = jsPsych.data.getURLVariable('assignment_id');
+  const responseID = parseInt(jsPsych.data.getURLVariable('response_id'));
+  const beSampleID = 98664;
+  const completionCode = responseID * beSampleID; 
 
   jsPsych.data.addProperties({
-    study_id: studyID, 
-    session_id: sessionID, 
-    participant_id: prolificID
+    participant_id: assignmentID,
+    response_id: responseID
   });
   
   const main_on_finish = function(data) {
@@ -244,8 +241,8 @@ async function setupGame() {
     allow_backward: false
   };
 
-  const testSuffix = prolificID ? "" : "_TEST";
-  const filename = `${prolificID || Math.floor(Math.random() * 10000000000)}${testSuffix}.csv`;
+  const testSuffix = assignmentID ? "" : "_TEST";
+  const filename = `${assignmentID|| Math.floor(Math.random() * 10000000000)}${testSuffix}.csv`;
   
   const save_data = {
     type: jsPsychPipe,
@@ -259,14 +256,11 @@ async function setupGame() {
   const goodbye = {
     type: jsPsychInstructions,
     pages: [
-      'Thanks for participating in our experiment! You are all done now. Please click the button to be redirected to the prolific app (this will record your completion of the study).'
+      `Thanks for participating in our experiment! You are all done now. Please enter this completion code into BeSample to complete the study and recieve credit: ${completionCode}.`
             ],
     show_clickable_nav: true,
     allow_backward: false,
-    button_label_next: 'Submit',    
-    on_finish: async () => {
-      window.location = `https://app.prolific.com/submissions/complete?cc=${completionCode}`;
-    }
+    button_label_next: 'Submit'
   }
 
   function addBookends(trials) {
