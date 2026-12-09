@@ -272,19 +272,6 @@ async function setupGame() {
     allow_backward: false,
     button_label_next: 'Submit',
     on_finish: async () => {
-      try {
-        await fetch('https://step.besample.app/study/other/complete', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            battempt,
-            completion_code: completionCode,
-          }),
-        });
-      } catch (err) {
-        console.error('Failed to notify BeSample of completion', err);
-      }
-
       window.location = `https://step.besample.app/study/other/redirect?battempt=${battempt}&completion_code=${completionCode}`;
     }
   }
