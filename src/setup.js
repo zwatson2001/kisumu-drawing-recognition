@@ -23,9 +23,9 @@ async function setupGame() {
     beSamplePID: bpid,
     beSampleNum: bnum,
     beSampleAttempt: battempt,
-    tg: tg,
-    tc: tc,
-    ta: ta
+    gender: tg,
+    age: tc,
+    country: ta
   });
   
   const main_on_finish = function(data) {
