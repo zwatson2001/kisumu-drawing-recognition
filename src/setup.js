@@ -24,8 +24,8 @@ async function setupGame() {
     beSampleNum: bnum,
     beSampleAttempt: battempt,
     gender: tg,
-    age: tc,
-    country: ta
+    country: tc,
+    age: ta
   });
   
   const main_on_finish = function(data) {
