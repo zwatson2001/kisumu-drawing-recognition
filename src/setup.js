@@ -8,14 +8,24 @@ async function setupGame() {
   const stimulusSet = jsPsych.data.getURLVariable('stimulus_set');
 
   // capture info from Besample
-  const assignmentID = jsPsych.data.getURLVariable('assignment_id');
-  const responseID = parseInt(jsPsych.data.getURLVariable('response_id'));
-  const beSampleID = 98664;
-  const completionCode = responseID * beSampleID; 
+  const bpid = jsPsych.data.getURLVariable('bpid');
+  const bnum = jsPsych.data.getURLVariable('bnum');
+  const battempt = jsPsych.data.getURLVariable('battempt');
+  const tg = jsPsych.data.getURLVariable('tg');
+  const tc = jsPsych.data.getURLVariable('tc');
+  const ta = jsPsych.data.getURLVariable('ta');
+
+
+  const bKey = 98664;
+  const completionCode = bnum * bKey;
 
   jsPsych.data.addProperties({
-    participant_id: assignmentID,
-    response_id: responseID
+    beSamplePID: bpid,
+    beSampleNum: bnum,
+    beSampleAttempt: battempt,
+    tg: tg,
+    tc: tc,
+    ta: ta
   });
   
   const main_on_finish = function(data) {
@@ -217,7 +227,7 @@ async function setupGame() {
   // Define consent form language             
   // Define consent form language             
   consentHTML = {    
-    'str1' : '<p> Hello! In this study, you will be asked to recognize and label various sketches! </p><p> We expect the average game to last about 10 minutes, including the time it takes to read these instructions. For your participation in this study, you will be paid $2.00.</p><i><p> Note: We recommend using Chrome. We have not tested this study in other browsers.</p></i>',
+    'str1' : '<p> Hello! In this study, you will be asked to recognize and label various sketches! </p><p> We expect the average game to last about 10 minutes, including the time it takes to read these instructions. For your participation in this study, you will be paid $0.50.</p><i><p> Note: We recommend using Chrome. We have not tested this study in other browsers.</p></i>',
   }
   // Define instructions language
   instructionsHTML = {  
@@ -241,8 +251,8 @@ async function setupGame() {
     allow_backward: false
   };
 
-  const testSuffix = assignmentID ? "" : "_TEST";
-  const filename = `${assignmentID|| Math.floor(Math.random() * 10000000000)}${testSuffix}.csv`;
+  const testSuffix = bpid ? "" : "_TEST";
+  const filename = `${bpid || Math.floor(Math.random() * 10000000000)}${testSuffix}.csv`;
   
   const save_data = {
     type: jsPsychPipe,
@@ -260,7 +270,23 @@ async function setupGame() {
             ],
     show_clickable_nav: true,
     allow_backward: false,
-    button_label_next: 'Submit'
+    button_label_next: 'Submit',
+    on_finish: async () => {
+      try {
+        await fetch('https://step.besample.app/study/other/complete', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            battempt,
+            completion_code: completionCode,
+          }),
+        });
+      } catch (err) {
+        console.error('Failed to notify BeSample of completion', err);
+      }
+
+      window.location = `https://step.besample.app/study/other/redirect?battempt=${battempt}&completion_code=${completionCode}`;
+    }
   }
 
   function addBookends(trials) {
