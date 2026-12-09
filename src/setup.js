@@ -237,7 +237,7 @@ async function setupGame() {
   const goodbye = {
     type: jsPsychInstructions,
     pages: [
-      `Thanks for participating in our experiment! You are all done now. Please enter this completion code into BeSample to complete the study and recieve credit: ${completionCode}.`
+       'Thanks for participating in our experiment! You are all done now. Please click the button to be redirected to besample (this will record your completion of the study).'
             ],
     show_clickable_nav: true,
     allow_backward: false,
