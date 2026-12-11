@@ -5,7 +5,7 @@ async function setupGame() {
     });
   
   // run with stimulus set defined in URL
-  const stimulusSet = jsPsych.data.getURLVariable('stimulus_set');
+  const stimulusSet = "set_02";
 
   // capture info from Besample
   const bpid = jsPsych.data.getURLVariable('bpid');
@@ -25,7 +25,8 @@ async function setupGame() {
     beSampleAttempt: battempt,
     gender: tg,
     country: tc,
-    age: ta
+    age: ta, 
+    stimuluSet: stimulusSet
   });
   
   const main_on_finish = function(data) {
