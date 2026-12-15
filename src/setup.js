@@ -5,7 +5,7 @@ async function setupGame() {
     });
   
   // run with stimulus set defined in URL
-  const stimulusSet = "set_04";
+  const stimulusSet = "set_05";
 
   // capture info from Besample
   const bpid = jsPsych.data.getURLVariable('bpid');
